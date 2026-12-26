@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbTek Mall - Shop Smart, Live Better</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<meta name="theme-color" content="#EA580C">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+:root{--main:#EA580C}
+body{background:#FFF7ED;padding-bottom:100px}
+body.dark{background:#111}
+body.dark .box,body.dark .card,body.dark .pic-search,body.dark .step,body.dark .cat,body.dark .contact,body.dark .track{background:#1E1E1E;color:#fff}
+body.dark .section h2{color:#fff}
+body.big-text{font-size:18px}
+header{background:var(--main);color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:100}
+header img{width:55px;height:55px;border-radius:12px;background:#fff;padding:3px;cursor:pointer}
+.header-row{display:flex;justify-content:space-between;align-items:center}
+.header-row button{background:rgba(255,255,255,.22);color:#fff;border:none;padding:8px 11px;border-radius:20px;font-weight:bold;cursor:pointer}
+#splash{position:fixed;inset:0;background:var(--main);z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+#splash img{width:110px;background:#fff;border-radius:22px;padding:8px}
+#offlineBar{display:none;background:#111;color:#fff;text-align:center;padding:10px;font-size:13px;font-weight:bold}
+.trust{background:#fff;margin:10px;padding:10px;border-radius:12px;text-align:center;font-size:13px;font-weight:bold;color:#EA580C}
+.search{padding:10px}
+.search-wrap{position:relative;display:flex;gap:8px}
+.search-wrap input{flex:1;padding:14px 42px 14px 14px;border:2px solid var(--main);border-radius:25px;outline:none;font-size:15px}
+#clearX{position:absolute;right:112px;top:50%;transform:translateY(-50%);background:#eee;border:none;width:26px;height:26px;border-radius:50%;font-size:13px;cursor:pointer;display:none;z-index:2}
+.search-btn{background:var(--main);color:#fff;border:none;padding:0 20px;border-radius:25px;font-weight:bold;cursor:pointer}
+.box,.link-result{background:#fff;margin:10px;padding:14px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.link-result{display:none;text-align:center}
+.box button,.link-result button{width:100%;padding:12px;border:none;border-radius:12px;font-weight:bold;margin-top:6px;cursor:pointer}
+.section{padding:10px}
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:stretch}
+.step{background:#fff;padding:12px;border-radius:12px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:130px;height:100%}
+.step span{font-size:25px}
+.step b{display:block;margin:5px 0;font-size:13px;line-height:1.3}
+.step p{font-size:12px;color:#666;line-height:1.4}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:5px}
+.cat{background:#fff;border:2px solid var(--main);padding:8px 12px;border-radius:20px;white-space:nowrap;font-weight:bold;font-size:13px;cursor:pointer;display:flex;gap:5px;align-items:center}
+.cat img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.cat.active{background:var(--main);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.1);position:relative}
+.card img{width:100%;height:150px;object-fit:cover}
+.card-body{padding:10px}
+.card-body h3{font-size:14px}
+.yuan{font-size:12px;color:#666}
+.price{color:var(--main);font-weight:bold;font-size:16px;margin:3px 0}
+.freight{font-size:11px;color:#888}
+.badge{position:absolute;top:8px;left:8px;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:bold;color:#fff;z-index:2}
+.badge-new{background:#22C55E}.badge-best{background:var(--main)}.badge-new-best{top:30px}
+.heart-btn{position:absolute;top:8px;right:8px;background:#fff;border:none;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;z-index:2}
+.btn-add{width:100%;background:var(--main);color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:5px}
+.btn-order{width:100%;background:#25D366;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:5px}
+.btn-share{width:100%;background:#fff;border:1.5px solid var(--main);color:var(--main);padding:9px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:5px}
+.btn-ghost{width:100%;background:#eee;border:none;padding:9px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:5px}
+.calc{background:linear-gradient(160deg,#1A0A00,var(--main) 65%,#FF8A00);color:#fff;margin:10px;padding:20px;border-radius:24px}
+.calc input{width:100%;padding:16px;border-radius:14px;border:none;font-size:20px;font-weight:bold;outline:none}
+.chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.chips button{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.4);padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.calc-result{background:#fff;color:#111;border-radius:16px;padding:16px;margin-top:16px;text-align:center}
+.calc-result b{font-size:32px;color:var(--main);display:block}
+.pic-search{background:#fff;margin:10px;padding:16px;border-radius:20px;text-align:center}
+.upload-btn{display:block;background:#FFF7ED;border:2px dashed var(--main);color:var(--main);padding:16px;border-radius:14px;font-weight:bold;cursor:pointer}
+#previewImg{width:100%;max-height:220px;object-fit:cover;border-radius:14px;display:none;margin-top:12px}
+.pic-actions{display:none;margin-top:12px}
+.pic-actions button{width:100%;padding:13px;border:none;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer}
+.contact{background:#fff;margin:10px;padding:15px;border-radius:15px;text-align:center}
+.track{background:#fff;margin:10px;padding:18px;border-radius:20px;text-align:center}
+.track input,.box input,.box select,.box textarea{width:100%;padding:13px;border:2px solid var(--main);border-radius:12px;outline:none;font-size:14px;margin:7px 0}
+footer{background:#111;color:#fff;padding:30px 18px 20px;margin-top:10px;text-align:center}
+footer img{width:80px;background:#fff;border-radius:16px;padding:5px}
+.foot-big{background:linear-gradient(160deg,#1E1E1E,#2A1400);border:1px solid #333;border-radius:24px;padding:24px;margin:16px 0;text-align:center}
+.foot-big h3{font-size:23px;color:#FFB27A;margin:10px 0}
+.foot-big p{font-size:15px;line-height:1.9;opacity:.92}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:14px 10px 16px;border-top:1px solid #eee;z-index:100}
+.bottom-nav a{text-decoration:none;color:#666;font-weight:bold;font-size:16px;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;padding:6px 0;border-radius:14px}
+.bottom-nav a span{font-size:26px}
+.bottom-nav a.active{color:var(--main);background:#FFF1E6}
+.bottom-nav a.bounce{animation:bounce .5s}
+@keyframes bounce{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+.wa{position:fixed;bottom:92px;right:15px;background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:101}
+#topBtn{position:fixed;bottom:160px;right:15px;background:#111;color:#fff;border:none;width:46px;height:46px;border-radius:50%;font-size:20px;display:none;z-index:101}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);display:none;z-index:300;align-items:flex-end;justify-content:center}
+.modal-box{background:#fff;width:100%;max-height:92vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:18px}
+.modal-box img{width:100%;height:240px;object-fit:cover;border-radius:16px}
+.price-line{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:4px 0}
+.price-line.total{font-weight:bold;color:#111;font-size:15px;border-top:1px dashed #ddd;padding-top:6px}
+.cart-page,.admin-page{display:none;padding:10px}
+.cart-card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px}
+.cart-card-top{display:flex;gap:12px}
+.cart-card-top img{width:80px;height:80px;object-fit:cover;border-radius:12px}
+.cart-summary{background:#111;color:#fff;border-radius:16px;padding:16px;margin-top:10px}
+.cart-summary .price-line{color:#ddd}
+.cart-summary .price-line.total{color:#fff;font-size:18px}
+.checkout-btn{width:100%;background:#25D366;color:#fff;border:none;padding:15px;border-radius:14px;font-weight:bold;font-size:16px}
+.close-cart{width:100%;background:#eee;border:none;padding:10px;border-radius:12px;margin-top:8px;font-weight:bold}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:25px;font-size:13px;font-weight:bold;z-index:400;display:none}
+.skel{background:#eee;height:150px;border-radius:15px;animation:pulse 1s infinite}
+@keyframes pulse{0%{opacity:.6}50%{opacity:1}100%{opacity:.6}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:500;display:none;font-size:30px;text-align:center;padding-top:100px}
+select.filter{padding:10px;border:2px solid var(--main);border-radius:12px;font-weight:bold;background:#fff;width:100%}
+.faq-item{border-bottom:1px solid #eee;padding:10px 0;text-align:left}
+.faq-item b{cursor:pointer;display:block}
+.faq-item p{display:none;color:#555;font-size:13px;line-height:1.6;margin-top:6px}
+.progress{display:flex;justify-content:space-between;margin:10px 0}
+.progress div{flex:1;text-align:center;font-size:11px;font-weight:bold}
+.progress .dot{width:28px;height:28px;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;margin:0 auto 4px;font-size:14px}
+.progress .done .dot{background:#22C55E;color:#fff}
+.progress .now .dot{background:var(--main);color:#fff}
+.progress-bar{height:8px;background:#eee;border-radius:10px;overflow:hidden;margin-bottom:10px}
+.progress-bar div{height:100%;background:#22C55E}
+.abandoned{background:#FFF3CD;border:2px solid #FFC107;border-radius:16px;padding:14px;margin:10px;text-align:center;display:none}
+.admin-card{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div id="splash"><img src="logo.png"><h1 style="font-size:32px;margin-top:10px">AbTek Mall</h1><p>Shop Smart, Live Better</p></div>
+<div id="offlineBar">📴 No Internet — Check connection</div>
+<div class="confetti" id="confetti">🎉🎉🎉<br><h2>Order Sent! ✅</h2></div>
+<div id="abandonedBanner" class="abandoned"><h3>🛒 You Left Goods In Your Cart!</h3><p id="abandonedText" style="font-size:13px;margin:6px 0"></p><button onclick="openCart()" style="background:#EA580C;color:#fff">View My Cart →</button><button onclick="dismissAbandoned()" style="background:#eee;color:#111">Not Now</button></div>
+<div id="mainPage">
+<header>
+<div class="header-row"><button id="darkBtn" onclick="toggleDark()">🌙 Dark</button><span></span><div style="display:flex;gap:6px"><button onclick="toggleBigText()" id="bigBtn">A+ Big</button><button onclick="showWishlist()">❤️ <span id="wishCount">0</span></button></div></div>
+<img src="logo.png" onclick="logoTap()"><h1>AbTek Mall</h1><p>Shop Smart, Live Better</p>
+<div style="display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap">
+<button onclick="changeColor()" style="background:rgba(255,255,255,.22);color:#fff;border:none;padding:6px 12px;border-radius:20px;font-weight:bold">🎨 Colour</button>
+<button onclick="shareApp()" style="background:rgba(255,255,255,.22);color:#fff;border:none;padding:6px 12px;border-radius:20px;font-weight:bold">🔗 Share App</button>
+</div></header>
+<div class="trust">✅ Pay on Delivery (Saki) | 🚚 Fast Delivery | 💬 Quick Reply</div>
+<div class="box" style="background:linear-gradient(135deg,#EA580C,#FF8A00);color:#fff;text-align:center"><h2>🎁 First Order? Get Discount!</h2><p style="font-size:13px">Send <b>FIRST</b> on WhatsApp</p><button onclick="firstOrder()" style="background:#fff;color:#EA580C">Claim Discount 🎁</button><h2 style="margin-top:14px">👥 Invite Friend & Earn</h2><button onclick="inviteFriend()" style="background:#25D366;color:#fff">Invite Friend & Earn 💰</button></div>
+<div class="search"><div class="search-wrap"><input id="search" placeholder="🔍 Search watch, bag, shoes... or paste 1688 link" oninput="handleSearch()" onkeydown="if(event.key==='Enter'){doSearch()}"><button id="clearX" onclick="clearSearch()">❌</button><button class="search-btn" onclick="doSearch()">Search</button></div>
+<div style="display:flex;gap:6px;margin-top:8px;justify-content:center;flex-wrap:wrap"><button onclick="quickSearch('watch')" style="background:#FF6A00;color:#fff;border:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold">⌚ Watch</button><button onclick="quickSearch('bag')" style="background:#FF6A00;color:#fff;border:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold">👜 Bag</button><button onclick="quickSearch('shoes')" style="background:#FF6A00;color:#fff;border:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold">👞 Shoes</button></div></div>
+<div class="link-result" id="linkResult"></div>
+<div class="box"><h3>🔗 Saved Links & Link History</h3><div id="linkHistory"></div><button onclick="saveCurrentLink()" style="background:#EA580C;color:#fff">💾 Save Current Link</button></div>
+<div class="pic-search"><h2>📸 Find It With A Photo</h2><p style="font-size:14px">Snap it. Let's find it on 1688.</p><label class="upload-btn" id="uploadLabel">📷 Tap to Upload Photo<input type="file" id="picInput" accept="image/*" hidden></label><img id="previewImg"><div class="pic-actions" id="picActions"><button onclick="cropPhoto()" style="background:#111;color:#fff">✂️ Crop Photo (Centre)</button><button onclick="searchOn1688()" style="background:#FF6A00;color:#fff;margin-top:8px">🔍 Search on 1688</button><button onclick="sendPicToWhatsApp()" style="margin-top:8px;background:#25D366;color:#fff">💬 Send to AbTek</button></div><div style="text-align:left;margin-top:12px"><button onclick="toggleFaq('t1')" style="background:#FFF7ED;border:1px solid #EA580C;color:#EA580C;padding:10px;border-radius:10px;width:100%;font-weight:bold">📖 How To Copy 1688 Link</button><div id="t1" style="display:none;font-size:13px;line-height:1.7;margin-top:8px">1. Open 1688 → Open product → Share → Copy Link → Paste here</div><button onclick="download1688()" style="background:#FF6A00;color:#fff;padding:10px;border-radius:10px;width:100%;font-weight:bold;margin-top:6px">📥 Download 1688 App</button></div></div><div class="section"><h2>How To Order in 3 Steps</h2><div class="steps"><div class="step"><span>📸</span><b>1. Send Link / Photo</b><p>Paste 1688 / Taobao link or photo</p></div><div class="step"><span>💬</span><b>2. Get Price</b><p>We reply with Yuan + Freight</p></div><div class="step"><span>🚚</span><b>3. Pay & Receive</b><p>We deliver to you</p></div></div></div>
+<div class="section"><h2>Shop by Category</h2><div class="cats" id="cats"></div></div>
+<div class="section"><div style="display:flex;gap:8px"><select class="filter" id="sortSelect" onchange="renderProducts()"><option value="featured">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="best">Best Seller</option><option value="new">Newest</option></select><select class="filter" id="priceSelect" onchange="renderProducts()"><option value="all">All Prices</option><option value="10000">Below ₦10,000</option><option value="30000">Below ₦30,000</option><option value="100000">Below ₦100,000</option></select></div>
+<div style="display:flex;gap:8px;margin-top:8px"><button onclick="refreshProducts()" style="flex:1;padding:10px;border:none;border-radius:12px;background:#111;color:#fff;font-weight:bold">↻ Refresh</button><button onclick="clearWishlistAll()" style="flex:1;padding:10px;border:none;border-radius:12px;background:#eee;font-weight:bold">🗑️ Clear Wishlist</button></div></div>
+<div class="section"><h2>🔥 Today's Hot Deals</h2><div class="grid" id="products"><div class="skel"></div><div class="skel"></div></div></div>
+<div class="section"><h2>👀 Recently Viewed</h2><div class="grid" id="recentGrid"></div></div>
+<div class="section"><h2>⚖️ Compare (<span id="compareCount">0</span>)</h2><div id="compareBox" class="box">Tick Compare on 2 products.</div><button onclick="clearCompare()" style="padding:10px;border:none;border-radius:12px;background:#eee;font-weight:bold">Clear Compare</button></div>
+<div class="box" style="background:#111;color:#fff;text-align:center"><h2>🎁 Combo Offer</h2><p>Watch + Bag Combo</p><p style="font-size:20px;font-weight:bold;color:#FFB27A">₦89,000 <s style="font-size:14px;opacity:.6">₦110,000</s></p><button onclick="orderCombo()" style="background:#25D366;color:#fff">Order Combo on WhatsApp</button></div>
+<div class="box"><h2>💬 Quick Questions</h2><button onclick="quickWA('Is this product available?')" style="background:#FFF7ED;border:1px solid #EA580C;color:#EA580C">Is this available?</button><button onclick="quickWA('What is the price in Naira?')" style="background:#FFF7ED;border:1px solid #EA580C;color:#EA580C">What is price?</button><button onclick="continueChat()" style="background:#25D366;color:#fff">💬 Continue Last Chat</button><button onclick="joinChannel()" style="background:#111;color:#fff">📢 Join Daily Deals Channel</button></div>
+<div class="track"><h2>🔔 Track My Order</h2><p style="font-size:13px;color:#666">Type name or order number e.g. #ABT-101</p><input id="trackInput" placeholder="e.g. Mrs. A - Saki or #ABT-101"><button onclick="trackOrder()" style="width:100%;padding:14px;border:none;border-radius:14px;background:#111;color:#fff;font-weight:bold">📦 Check My Order on WhatsApp</button></div>
+<div class="box"><h2>📦 My Orders — Track Progress</h2><p style="font-size:12px;color:#666">See where your goods are. Tap an order to ask AbTek about it.</p><div id="orderHistory">No orders yet.</div><button onclick="reorderLast()" style="background:#EA580C;color:#fff">↻ Re-Order Last Order</button></div>
+<div class="calc"><div style="display:flex;justify-content:space-between"><h2>🧮 Yuan → Naira Calculator</h2><div style="background:#fff;color:#EA580C;padding:7px 13px;border-radius:20px;font-size:12px;font-weight:bold" id="ratePill">1¥ = ₦218</div></div><label style="display:block;margin:12px 0 6px;font-weight:bold">Amount in Yuan (¥)</label><input id="yuanInput" type="number" placeholder="0" oninput="calc()"><div class="chips"><button onclick="setYuan(100)">¥100</button><button onclick="setYuan(500)">¥500</button><button onclick="setYuan(1000)">¥1,000</button><button onclick="setYuan(5000)">¥5,000</button></div><div class="calc-result"><span style="font-size:12px;color:#888">YOU WILL PAY IN NAIRA</span><b id="total">₦0</b><small id="showYuan">¥0 × ₦218</small><br><button onclick="paySmall()" style="margin-top:10px;background:#111;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-weight:bold">Pay Small Small — Pay 2 Times?</button></div></div>
+<div class="box"><h2>❓ FAQ</h2><div class="faq-item"><b onclick="toggleFaq('f1')">Do you deliver to Lagos? ▼</b><p id="f1">Yes! Saki same day, Oyo 1-2 days, Nigeria 2-4 days. Delivery fee on WhatsApp.</p></div><div class="faq-item"><b onclick="toggleFaq('f2')">Can I pay on delivery? ▼</b><p id="f2">Yes in Saki. Outside Saki, transfer before dispatch.</p></div><div class="faq-item"><b onclick="toggleFaq('f3')">What is Domestic Freight? ▼</b><p id="f3">Shipping inside China from seller to warehouse.</p></div></div>
+<div class="box" style="text-align:center"><h2>📱 Share AbTek Mall</h2><button onclick="shareApp()" style="background:#EA580C;color:#fff">🔗 Share App</button><button onclick="rateUs()" style="background:#FFC107;color:#111">⭐ Rate Us 5 Stars</button><button onclick="showPrivacy()" style="background:#eee;color:#111">🔐 Privacy Policy</button><div id="privacyBox" style="display:none;text-align:left;font-size:12px;line-height:1.7;margin-top:10px">We only use your name, phone and address to deliver your order. We never share your number.</div></div>
+<div class="contact"><h2>📞 Contact Us</h2><p>WhatsApp: <a href="https://wa.me/2348131281589" style="color:#25D366;font-weight:bold">+234 813 128 1589</a><br>Call: 0913 348 8570<br>Location: Saki, Oyo State</p><br><a href="https://wa.me/2348131281589?text=Hello%20AbTek%20Mall" style="display:inline-block;background:#25D366;color:#fff;padding:12px 20px;border-radius:25px;text-decoration:none;font-weight:bold">Chat on WhatsApp</a></div>
+<footer><img src="logo.png"><h2>AbTek Mall</h2><p style="opacity:.7">Shop Smart, Live Better</p><div class="foot-big"><h3>About</h3><p>Buy ANYTHING from 1688, Taobao & Pinduoduo.<br>✅ Real Yuan price</p></div><div class="foot-big"><h3>Delivery</h3><p>Saki Same day • Oyo 1-2 Days • Nigeria 2-4 Days<br>Pay on Delivery (Saki)</p></div><p style="font-size:12px;opacity:.6">© 2026 AbTek Mall. Made with ❤️ in Saki</p></footer>
+</div>
+<div class="cart-page" id="cartPage"><h2>🛒 Your Cart</h2><div id="cartItems"></div><div class="cart-summary" id="cartSummary"></div><div class="box" style="margin:10px 0"><h3>📝 Order Form</h3><input id="custName" placeholder="Your Full Name *"><input id="custPhone" placeholder="Your Phone *"><textarea id="custAddr" placeholder="Delivery Address *"></textarea><select id="custLocation"><option>Saki</option><option>Ibadan</option><option>Lagos</option><option>Abuja</option><option>Oyo Town</option><option>Other</option></select><label style="font-size:13px"><input type="checkbox" id="paySmallCheck" style="width:auto"> Pay Small Small (Pay 2 Times)</label></div><button class="checkout-btn" onclick="askCheckout()">✅ Checkout on WhatsApp</button><button class="close-cart" onclick="askClearCart()">🗑️ Clear Cart</button><button class="close-cart" onclick="showMain()">← Continue Shopping</button></div>
+<div class="admin-page" id="adminPage"><h2>🔐 AbTek Admin — Only You</h2><p style="font-size:13px;color:#666">Change rate, add product, update order status.</p><div class="admin-card"><h3>💱 1. Change Yuan Rate</h3><p style="font-size:13px">Current: <b id="adminRate">1¥ = ₦218</b> — All prices update automatically</p><input id="newRate" type="number" placeholder="e.g. 230" style="width:100%;padding:12px;border:2px solid #EA580C;border-radius:12px"><button onclick="saveRate()" style="background:#EA580C;color:#fff;padding:12px;border:none;border-radius:12px;font-weight:bold;width:100%;margin-top:6px">Save New Rate ✅</button></div><div class="admin-card"><h3>➕ 2. Add New Product Yourself</h3><input id="apName" placeholder="Product Name"><input id="apCny" type="number" placeholder="Price in Yuan"><input id="apFreight" type="number" placeholder="Domestic Freight in Yuan"><input id="apImg" placeholder="Photo Link (paste image URL)"><select id="apCat"><option value="watches">Watches</option><option value="bags">Bags</option><option value="shoes">Shoes</option><option value="phones">Phones</option><option value="fashion">Fashion</option><option value="home">Home</option><option value="beauty">Beauty</option><option value="electronics">Electronics</option></select><input id="apStock" type="number" placeholder="Stock e.g. 10"><label><input type="checkbox" id="apBest" style="width:auto"> 🔥 Best Seller</label> <label><input type="checkbox" id="apNew" style="width:auto"> 🆕 New</label><button onclick="adminAddProduct()" style="background:#25D366;color:#fff;padding:12px;border:none;border-radius:12px;font-weight:bold;width:100%;margin-top:6px">Add Product To Shop ✅</button></div><div class="admin-card"><h3>📦 3. Update Order Status</h3><div id="adminOrders"></div></div><div class="admin-card"><h3>🛍️ 4. Your Added Products</h3><div id="adminProducts"></div></div><button onclick="closeAdmin()" style="width:100%;padding:12px;border:none;border-radius:12px;background:#eee;font-weight:bold">← Back To Shop</button><button onclick="logoutAdmin()" style="width:100%;padding:12px;border:none;border-radius:12px;background:#111;color:#fff;font-weight:bold;margin-top:6px">Log Out Admin</button></div>
+<div class="bottom-nav" id="bottomNav"><a href="#" onclick="showMain();window.scrollTo({top:0,behavior:'smooth'});setActiveNav(this);return false" class="active"><span>🏠</span>Home</a><a href="#" onclick="showMain();document.getElementById('products').scrollIntoView({behavior:'smooth'});setActiveNav(this);return false"><span>🛍️</span>Shop</a><a href="#" id="cartNav" onclick="openCart();setActiveNav(this);return false"><span>🛒</span>Cart <span id="cartCount" style="background:#EA580C;color:#fff;padding:1px 8px;border-radius:20px;font-size:13px">0</span></a></div>
+<a class="wa" href="https://wa.me/2348131281589?text=Hello%20AbTek%20Mall">💬</a>
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div class="toast" id="toast"></div>
+<div class="modal" id="checkoutConfirmModal"><div class="modal-box" style="text-align:center"><h2>🛒 Confirm Your Order?</h2><p id="checkoutConfirmText" style="color:#555"></p><button onclick="confirmOrderNow()" style="background:#25D366;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:bold;width:100%;margin-top:8px">✅ Yes, Order Now on WhatsApp</button><button onclick="clearCartFromConfirm()" style="background:#ff4444;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:bold;width:100%;margin-top:8px">🗑️ No, Clear Cart Instead</button><button onclick="closeCheckoutConfirm()" style="background:#eee;padding:14px;border:none;border-radius:12px;font-weight:bold;width:100%;margin-top:8px">Cancel — Go Back</button></div></div>
+<div class="modal" id="confirmModal"><div class="modal-box"><img id="cImg"><h2 id="cName"></h2><p id="cDesc"></p><div class="price-line"><span>Goods</span><span id="cGoods"></span></div><div class="price-line"><span>+ Freight</span><span id="cFreight"></span></div><div class="price-line total"><span>Total</span><span id="cTotal"></span></div><label>Quantity</label><input id="cQty" type="number" value="1" min="1" style="width:100%;padding:12px;border:2px solid #EA580C;border-radius:12px"><label>Variant</label><select id="cVariant" style="width:100%;padding:12px;border:2px solid #EA580C;border-radius:12px"><option>Default</option><option>Black</option><option>Gold</option><option>Silver</option><option>Size S</option><option>Size M</option><option>Size L</option><option>Size XL</option></select><div style="display:flex;gap:10px;margin-top:14px"><button onclick="closeConfirm()" style="flex:1;padding:14px;border:none;border-radius:12px;background:#eee;font-weight:bold">Cancel</button><button onclick="confirmAdd()" style="flex:1;padding:14px;border:none;border-radius:12px;background:#EA580C;color:#fff;font-weight:bold">Yes, Add ✅</button></div></div></div>
+<div class="modal" id="detailModal" onclick="if(event.target===this) closeDetail()"><div class="modal-box"><img id="dImg"><h2 id="dName"></h2><div id="dYuan"></div><div id="dPrice" style="font-size:22px;color:#EA580C;font-weight:bold"></div><div id="dFreight"></div><div id="dStock"></div><h4>📝 About</h4><p id="dDesc"></p><h4>📦 Details</h4><ul id="dSpecs"></ul><h4>💡 You May Also Like</h4><div id="dSimilar"></div><label>Quantity</label><input id="dQty" type="number" value="1" min="1" style="width:100%;padding:12px;border:2px solid #EA580C;border-radius:12px"><button class="btn-add" onclick="askAddToCartFromDetail()">🛒 Add to Cart</button><button class="btn-order" onclick="orderFromDetail()">Order Now</button><button class="btn-share" onclick="shareFromDetail()">🔗 Share</button><button class="btn-ghost" onclick="reportProduct()">🚩 Report</button><button style="width:100%;padding:12px;border:none;border-radius:12px;background:#eee;font-weight:bold;margin-top:8px" onclick="closeDetail()">Close</button></div></div>
+<script>
+let CNY_RATE = parseInt(localStorage.getItem('abtek_rate')||'218');
+const BASE_PRODUCTS=[
+{name:"Facial Tissues Gold Pack",cat:"home",cny:5,freight:2,stock:50,img:"https://images.unsplash.com/photo-1583947214725-5e3c8b30f5b1?w=500",link:"https://www.1688.com/",desc:"Soft 3-ply tissues.",specs:["3-Ply","Gold Pack"],isBest:true,isNew:false},
+{name:"Gravity Sleep Mask",cat:"beauty",cny:5,freight:3,stock:2,img:"https://images.unsplash.com/photo-1520637836862-4d197d17c93a?w=500",link:"https://www.1688.com/",desc:"Gravity sleep mask.",specs:["Blocks light"],isBest:false,isNew:true},
+{name:"Motion Sensor Cabinet Light",cat:"home",cny:10,freight:4,stock:20,img:"https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=500",link:"https://www.1688.com/",desc:"Motion sensor light.",specs:["Rechargeable"],isBest:false,isNew:true},
+{name:"Electric Spin Scrubber",cat:"home",cny:25,freight:6,stock:0,img:"https://images.unsplash.com/photo-1585421514738-01798e348b17?w=500",link:"https://www.1688.com/",desc:"Spin scrubber.",specs:["For bathroom"],isBest:true,isNew:false},
+{name:"Baggy Wide-Leg Jeans",cat:"fashion",cny:30,freight:8,stock:15,img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500",link:"https://www.1688.com/",desc:"Baggy jeans.",specs:["Sizes S-XL"],isBest:true,isNew:false},
+{name:"Steel-Toe Work Sneakers",cat:"shoes",cny:45,freight:8,stock:8,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",link:"https://www.1688.com/",desc:"Steel-toe sneakers.",specs:["Sizes 40-45"],isBest:false,isNew:true},
+{name:"iPhone 15 Pro Max",cat:"phones",cny:8500,freight:15,stock:3,img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500",link:"https://www.1688.com/",desc:"iPhone 15 Pro Max.",specs:["256GB"],isBest:true,isNew:false},
+{name:"Luxury Men Watch",cat:"watches",cny:280,freight:6,stock:25,img:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500",link:"https://www.1688.com/",desc:"Luxury watch.",specs:["Steel","Waterproof"],isBest:false,isNew:true},
+{name:"Women Luxury Handbag",cat:"bags",cny:220,freight:8,stock:10,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500",link:"https://www.1688.com/",desc:"Luxury handbag.",specs:["Leather"],isBest:false,isNew:false},
+{name:"Smart TV 43 Inch",cat:"electronics",cny:1200,freight:30,stock:5,img:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500",link:"https://www.1688.com/",desc:"Smart TV.",specs:["43 Inch","Netflix"],isBest:false,isNew:true}
+];
+let customProducts = JSON.parse(localStorage.getItem('abtek_custom')||'[]');
+let PRODUCTS = [...BASE_PRODUCTS, ...customProducts];
+let cart=JSON.parse(localStorage.getItem('abtek_cart')||'[]');
+let wishlist=JSON.parse(localStorage.getItem('abtek_wish')||'[]');
+let compareList=JSON.parse(localStorage.getItem('abtek_compare')||'[]');
+let recent=JSON.parse(localStorage.getItem('abtek_recent')||'[]');
+let linkHist=JSON.parse(localStorage.getItem('abtek_links')||'[]');
+let orders=JSON.parse(localStorage.getItem('abtek_orders')||'[]');
+let pendingProduct=null,currentDetail=null,currentCat='all',currentSearch='',pastedLink='',showingWishlist=false,logoTaps=0;
+let orderCounter=parseInt(localStorage.getItem('abtek_order_no')||'100');
+const STAGES=['Ordered','In China','On The Way','In Saki','Delivered'];
+const CHANNEL_URL='https://whatsapp.com/channel/0029VbE67uFIN9igS7zGAk33';
+function fmt(n){ return '₦'+(n*CNY_RATE).toLocaleString(); }
+function saveAll(){ localStorage.setItem('abtek_cart',JSON.stringify(cart)); localStorage.setItem('abtek_wish',JSON.stringify(wishlist)); localStorage.setItem('abtek_compare',JSON.stringify(compareList)); localStorage.setItem('abtek_recent',JSON.stringify(recent)); localStorage.setItem('abtek_links',JSON.stringify(linkHist)); localStorage.setItem('abtek_orders',JSON.stringify(orders)); localStorage.setItem('abtek_order_no',orderCounter); localStorage.setItem('abtek_custom',JSON.stringify(customProducts)); localStorage.setItem('abtek_rate',CNY_RATE); }
+function showToast(m){ let t=document.getElementById('toast'); t.innerText=m; t.style.display='block'; setTimeout(()=>t.style.display='none',2200); }
+function playDing(){ try{ let a=new AudioContext(); let o=a.createOscillator(); o.connect(a.destination); o.frequency.value=880; o.start(); setTimeout(()=>o.stop(),150);}catch(e){} }
+function applySettings(){ document.body.classList.toggle('dark',localStorage.getItem('abtek_dark')==='1'); document.body.classList.toggle('big-text',localStorage.getItem('abtek_big')==='1'); document.getElementById('darkBtn').innerText=localStorage.getItem('abtek_dark')==='1'?'☀️ Light':'🌙 Dark'; document.getElementById('ratePill').innerText='1¥ = ₦'+CNY_RATE; document.getElementById('adminRate').innerText='1¥ = ₦'+CNY_RATE; }
+function toggleDark(){ localStorage.setItem('abtek_dark',localStorage.getItem('abtek_dark')==='1'?'0':'1'); applySettings(); }
+function toggleBigText(){ localStorage.setItem('abtek_big',localStorage.getItem('abtek_big')==='1'?'0':'1'); applySettings(); }
+function toggleFaq(id){ let e=document.getElementById(id); e.style.display=e.style.display==='block'?'none':'block'; }
+function setActiveNav(el){ document.querySelectorAll('.bottom-nav a').forEach(a=>a.classList.remove('active')); if(el) el.classList.add('active'); }
+function changeColor(){ let c=prompt('Enter colour e.g. #EA580C','#EA580C'); if(c){ document.documentElement.style.setProperty('--main',c.trim()); localStorage.setItem('abtek_color',c.trim()); } }
+if(localStorage.getItem('abtek_color')) document.documentElement.style.setProperty('--main',localStorage.getItem('abtek_color'));
+let logoTapTimer=null;
+function logoTap(){ logoTaps++; if(logoTaps>=5){ logoTaps=0; openAdmin(); } clearTimeout(logoTapTimer); logoTapTimer=setTimeout(()=>logoTaps=0,2000); }
+function openAdmin(){ let code=prompt('Enter Admin Code:'); if(code==='abtek123'){ document.getElementById('mainPage').style.display='none'; document.getElementById('cartPage').style.display='none'; document.getElementById('adminPage').style.display='block'; renderAdmin(); window.scrollTo({top:0,behavior:'smooth'}); } else if(code!==null){ alert('Wrong code!'); } }
+function closeAdmin(){ document.getElementById('adminPage').style.display='none'; document.getElementById('mainPage').style.display='block'; }
+function logoutAdmin(){ closeAdmin(); showToast('Logged out Admin'); }
+function saveRate(){ let v=parseInt(document.getElementById('newRate').value); if(!v||v<50){ alert('Enter valid rate e.g. 230'); return; } CNY_RATE=v; saveAll(); applySettings(); renderProducts(); renderCart(); showToast('Rate updated to ₦'+v+' ✅'); }
+function adminAddProduct(){ let name=document.getElementById('apName').value.trim(); let cny=parseInt(document.getElementById('apCny').value); let freight=parseInt(document.getElementById('apFreight').value)||0; let img=document.getElementById('apImg').value.trim()||'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500'; let cat=document.getElementById('apCat').value; let stock=parseInt(document.getElementById('apStock').value)||10; if(!name||!cny){ alert('Fill Name and Yuan Price'); return; } let p={name,cat,cny,freight,stock,img,link:"https://www.1688.com/",desc:name,specs:["Added by AbTek"],isBest:document.getElementById('apBest').checked,isNew:document.getElementById('apNew').checked}; customProducts.unshift(p); PRODUCTS=[...BASE_PRODUCTS,...customProducts]; saveAll(); renderProducts(); renderAdmin(); showToast('Product added ✅'); document.getElementById('apName').value=''; document.getElementById('apCny').value=''; }
+function renderAdmin(){ document.getElementById('adminOrders').innerHTML=orders.length?orders.map((o,idx)=>{ let stage=o.stage||0; return `<div style="border-bottom:1px solid #eee;padding:10px 0"><b>${o.no}</b> — ${o.items}<br><small>${STAGES[stage]} — ${o.total}</small><br><button onclick="advanceOrder(${idx})" style="background:#22C55E;color:#fff;padding:8px;border:none;border-radius:10px;font-weight:bold;width:auto;margin-top:6px">Next Step → ${STAGES[Math.min(stage+1,4)]}</button> <button onclick="resetOrderStage(${idx})" style="background:#eee;padding:8px;border:none;border-radius:10px;width:auto">Reset</button></div>`; }).join(''):'<p>No orders yet</p>'; document.getElementById('adminProducts').innerHTML=customProducts.length?customProducts.map((p,idx)=>`<div style="display:flex;gap:10px;margin:8px 0"><img src="${p.img}" style="width:50px;height:50px;object-fit:cover;border-radius:10px"><div style="flex:1"><b>${p.name}</b><br>${fmt(p.cny)}</div><button onclick="deleteCustom(${idx})" style="width:auto;background:#ff4444;color:#fff;padding:8px;border:none;border-radius:10px">Delete</button></div>`).join(''):'<p>No custom products yet</p>'; }
+function deleteCustom(idx){ customProducts.splice(idx,1); PRODUCTS=[...BASE_PRODUCTS,...customProducts]; saveAll(); renderProducts(); renderAdmin(); }
+function advanceOrder(idx){ let o=orders[idx]; o.stage=Math.min((o.stage||0)+1,4); saveAll(); renderOrders(); renderAdmin(); showToast(o.no+' moved to '+STAGES[o.stage]); }
+function resetOrderStage(idx){ orders[idx].stage=0; saveAll(); renderOrders(); renderAdmin(); }
+function progressHTML(stage){ let pct=(stage/4*100); let dots=STAGES.map((s,i)=>`<div class="${i<stage?'done':i===stage?'now':''}"><div class="dot">${i<stage?'✅':i===stage?'📍':'○'}</div>${s}</div>`).join(''); return `<div class="progress-bar"><div style="width:${pct}%"></div></div><div class="progress">${dots}</div><p style="font-size:12px;font-weight:bold;color:#EA580C">Current: ${STAGES[stage]}</p>`; }
+function renderOrders(){ let box=document.getElementById('orderHistory'); if(!orders.length){ box.innerHTML='No orders yet.'; return; } box.innerHTML=orders.map(o=>{ let st=o.stage||0; return `<div style="border:1px solid #eee;border-radius:12px;padding:12px;margin:8px 0"><b>${o.no}</b> — ${o.total} — ${o.location}<br><small>${o.items}</small>${progressHTML(st)}<button onclick="askAboutOrder('${o.no}')" style="background:#25D366;color:#fff;padding:8px;border:none;border-radius:10px;width:auto">💬 Ask About This Order</button></div>`; }).join(''); }
+function askAboutOrder(no){ window.open("https://wa.me/2348131281589?text="+encodeURIComponent("Hello AbTek Mall, where is my order "+no+"?"),"_blank"); }
+function checkAbandoned(){ if(cart.length>0){ let last=localStorage.getItem('abtek_last_visit'); let now=Date.now(); if(last && (now-parseInt(last))>60000){ document.getElementById('abandonedText').innerText='You left '+cart.reduce((s,x)=>s+x.qty,0)+' goods in your cart — '+cart.map(x=>x.name).join(', ').slice(0,60)+'... Still want them?'; document.getElementById('abandonedBanner').style.display='block'; } } localStorage.setItem('abtek_last_visit',Date.now()); }
+function dismissAbandoned(){ document.getElementById('abandonedBanner').style.display='none'; }
+function renderCats(){ let cats=[['all','All','https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=100'],['phones','Phones','https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=100'],['fashion','Fashion','https://images.unsplash.com/photo-1445205170230-053b83016050?w=100'],['watches','Watches','https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=100'],['bags','Bags','https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=100'],['shoes','Shoes','https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100'],['home','Home','https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=100'],['beauty','Beauty','https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=100'],['electronics','Electronics','https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=100']]; document.getElementById('cats').innerHTML=cats.map(c=>`<div class="cat ${currentCat===c[0]?'active':''}" onclick="filterCat('${c[0]}',this)"><img src="${c[2]}">${c[1]}</div>`).join(''); }
+function renderProducts(){ let sort=document.getElementById('sortSelect')?.value||'featured'; let pf=document.getElementById('priceSelect')?.value||'all'; let list=PRODUCTS.filter(p=>(currentCat==='all'||p.cat===currentCat)&&p.name.toLowerCase().includes(currentSearch)); if(pf!=='all') list=list.filter(p=>p.cny*CNY_RATE<=parseInt(pf)); if(showingWishlist) list=PRODUCTS.filter(p=>wishlist.includes(p.name)); if(sort==='low') list.sort((a,b)=>a.cny-b.cny); if(sort==='high') list.sort((a,b)=>b.cny-a.cny); if(sort==='best') list.sort((a,b)=>(b.isBest?1:0)-(a.isBest?1:0)); if(sort==='new') list.sort((a,b)=>(b.isNew?1:0)-(a.isNew?1:0)); let box=document.getElementById('products'); if(!list.length) box.innerHTML='<p>No goods found.</p>'; else box.innerHTML=list.map(p=>{ let i=PRODUCTS.indexOf(p); let badges=''; if(p.isBest) badges+='<span class="badge badge-best">🔥 BEST SELLER</span>'; if(p.isNew) badges+=`<span class="badge badge-new ${p.isBest?'badge-new-best':''}">🆕 NEW</span>`; let st=p.stock===0?'🔴 Out of Stock':p.stock<=3?'🟠 Only '+p.stock+' left':'🟢 In Stock'; return `<div class="card">${badges}<button class="heart-btn" onclick="toggleWish(${i},event)">${wishlist.includes(p.name)?'❤️':'🤍'}</button><img src="${p.img}" onclick="openDetail(${i})"><div class="card-body"><h3>${p.name}</h3><div class="yuan">¥${p.cny}</div><div class="price">${fmt(p.cny)}</div><div class="freight">+ Freight ${fmt(p.freight)}</div><div style="font-size:11px;font-weight:bold">${st}</div><button class="btn-add" onclick="askAddToCart(${i})" ${p.stock===0?'disabled style="opacity:.5"':''}>${p.stock===0?'Out of Stock':'🛒 Add to Cart'}</button><button class="btn-order" onclick="orderProduct(${i})">Order Now</button><button class="btn-share" onclick="shareProduct(${i})">🔗 Share</button><label style="font-size:12px"><input type="checkbox" onchange="toggleCompare(${i},this.checked)" ${compareList.includes(p.name)?'checked':''}> ⚖️ Compare</label></div></div>`; }).join(''); document.getElementById('wishCount').innerText=wishlist.length; document.getElementById('cartCount').innerText=cart.reduce((s,x)=>s+x.qty,0); document.getElementById('linkHistory').innerHTML=linkHist.length?linkHist.map(l=>`<div style="font-size:12px;word-break:break-all;margin:6px 0">🔗 ${l.slice(0,60)}... <button onclick="sendSavedLink('${l.replace(/'/g,"")}')" style="width:auto;padding:6px 10px;background:#25D366;color:#fff">Send</button></div>`).join(''):'<p style="font-size:12px;color:#888">No saved links</p>'; renderRecent(); renderCompare(); renderOrders(); }
+function renderRecent(){ let box=document.getElementById('recentGrid'); if(!recent.length){ box.innerHTML='<p style="font-size:13px;color:#888">No recently viewed yet. Open a product and it will show here.</p>'; return; } box.innerHTML=recent.slice(0,4).map(n=>{ let p=PRODUCTS.find(x=>x.name===n); if(!p) return ''; let i=PRODUCTS.indexOf(p); return `<div class="card"><img src="${p.img}" onclick="openDetail(${i})"><div class="card-body"><h3>${p.name}</h3><div class="price">${fmt(p.cny)}</div></div></div>`; }).join(''); }
+function renderCompare(){ document.getElementById('compareCount').innerText=compareList.length; let b=document.getElementById('compareBox'); if(compareList.length<2){ b.innerHTML='Tick Compare on 2 products. Currently: '+compareList.join(', '); return; } b.innerHTML=compareList.map(n=>{ let p=PRODUCTS.find(x=>x.name===n); return `<b>${p.name}</b><br>Price ${fmt(p.cny)} | Freight ${fmt(p.freight)} | Stock ${p.stock}<br><br>`; }).join(''); }
+function toggleCompare(i,c){ let n=PRODUCTS[i].name; if(c){ if(!compareList.includes(n)) compareList.push(n); } else compareList=compareList.filter(x=>x!==n); saveAll(); renderProducts(); }
+function clearCompare(){ compareList=[]; saveAll(); renderProducts(); }
+function toggleWish(i,e){ if(e) e.stopPropagation(); let n=PRODUCTS[i].name; if(wishlist.includes(n)) wishlist=wishlist.filter(x=>x!==n); else wishlist.push(n); saveAll(); renderProducts(); }
+function showWishlist(){ showingWishlist=!showingWishlist; renderProducts(); document.getElementById('products').scrollIntoView({behavior:'smooth'}); }
+function clearWishlistAll(){ wishlist=[]; saveAll(); renderProducts(); }
+function shareProduct(i){
+  let p=PRODUCTS[i];
+  let t=`🔥 ${p.name} on AbTek Mall\n${fmt(p.cny)} + Freight ${fmt(p.freight)}\nOrder: https://wa.me/2348131281589?text=${encodeURIComponent('Hello AbTek Mall, I want: '+p.name)}`;
+  if(navigator.share){
+    navigator.share({title:p.name, text:t}).then(()=>{}).catch(()=>{
+      window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");
+    });
+  } else {
+    window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");
+  }
+}
+function shareFromDetail(){ if(currentDetail!=null) shareProduct(currentDetail); }
+function firstOrder(){ window.open("https://wa.me/2348131281589?text="+encodeURIComponent("Hello AbTek Mall, FIRST order discount please!"),"_blank"); }
+function inviteFriend(){
+  let t="Join AbTek Mall! Shop anything from 1688, pay on delivery in Saki: https://wa.me/2348131281589 - Tell them I invited you!";
+  if(navigator.share){
+    navigator.share({text:t}).then(()=>{}).catch(()=>{
+      window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");
+    });
+  } else {
+    window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");
+  }
+}
+function shareApp(){
+  let t="Download AbTek Mall — Shop Smart, Live Better! Order anything from 1688, pay on delivery in Saki: https://wa.me/2348131281589";
+  // Try phone share first, if it fails, open WhatsApp share
+  if(navigator.share){
+    navigator.share({title:"AbTek Mall", text:t}).then(()=>{}).catch(()=>{
+      window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");
+    });
+  } else {
+    window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");
+  }
+}
+function rateUs(){ window.open("https://wa.me/2348131281589?text="+encodeURIComponent("Hello AbTek Mall, I rate you 5 Stars ⭐⭐⭐⭐⭐"),"_blank"); }
+function showPrivacy(){ let b=document.getElementById('privacyBox'); b.style.display=b.style.display==='block'?'none':'block'; }
+function reportProduct(){ if(currentDetail==null) return; window.open("https://wa.me/2348131281589?text="+encodeURIComponent("Hello AbTek, report product: "+PRODUCTS[currentDetail].name),"_blank"); }
+function quickWA(m){ window.open("https://wa.me/2348131281589?text="+encodeURIComponent("Hello AbTek Mall, "+m),"_blank"); }
+function continueChat(){ window.open("https://wa.me/2348131281589?text="+encodeURIComponent("Hello AbTek Mall, continue our last chat."),"_blank"); }
+function joinChannel(){ window.open(CHANNEL_URL,"_blank"); }
+function orderCombo(){ window.open("https://wa.me/2348131281589?text="+encodeURIComponent("Hello AbTek Mall, I want COMBO Watch + Bag = ₦89,000"),"_blank"); }
+function paySmall(){ window.open("https://wa.me/2348131281589?text="+encodeURIComponent("Hello AbTek Mall, I want Pay Small Small"),"_blank"); }
+function download1688(){ window.open("https://play.google.com/store/search?q=1688&c=apps","_blank"); }
+function cropPhoto(){ let img=document.getElementById('previewImg'); if(!img.src) return; let c=document.createElement('canvas'); let w=img.naturalWidth||500,h=img.naturalHeight||500,s=Math.min(w,h)*0.8; c.width=s; c.height=s; let ctx=c.getContext('2d'); ctx.drawImage(img,(w-s)/2,(h-s)/2,s,s,0,0,s,s); img.src=c.toDataURL(); showToast('Cropped ✂️'); }
+function handleSearch(){ let val=document.getElementById('search').value.trim(); let box=document.getElementById('linkResult'); let x=document.getElementById('clearX'); x.style.display=val?'block':'none'; showingWishlist=false; if(!val){ box.style.display='none'; pastedLink=''; currentSearch=''; renderProducts(); return; } if(val.includes('http')||val.includes('1688')||val.includes('taobao')||val.includes('pinduoduo')){ pastedLink=val.startsWith('http')?val:'https://'+val; if(!linkHist.includes(pastedLink)){ linkHist.unshift(pastedLink); linkHist=linkHist.slice(0,5); saveAll(); } box.innerHTML=`<b>✅ Link Detected</b><p style="word-break:break-all">${val}</p><button onclick="openPastedLink()" style="background:#EA580C;color:#fff">🔗 Open Link</button><button onclick="sendLinkToWhatsApp()" style="background:#25D366;color:#fff">💬 Send to AbTek</button>`; box.style.display='block'; currentSearch=''; renderProducts(); return; } currentSearch=val.toLowerCase(); renderProducts(); let kw=encodeURIComponent(val); box.innerHTML=`<b>🔍 "${val}"</b><button onclick="window.open('https://s.1688.com/selloffer/offer_search.htm?keywords=${kw}','_blank')" style="background:#FF6A00;color:#fff">🔍 Search on 1688</button><button onclick="sendKeywordToWhatsApp('${val.replace(/'/g,"")}')" style="background:#25D366;color:#fff">💬 Ask AbTek</button>`; box.style.display='block'; }
+function doSearch(){ let v=document.getElementById('search').value.trim(); if(!v) return; handleSearch(); if(!v.includes('http')) window.open('https://s.1688.com/selloffer/offer_search.htm?keywords='+encodeURIComponent(v),'_blank'); }
+function quickSearch(w){ document.getElementById('search').value=w; doSearch(); }
+function clearSearch(){ document.getElementById('search').value=''; document.getElementById('clearX').style.display='none'; document.getElementById('linkResult').style.display='none'; pastedLink=''; currentSearch=''; renderProducts(); }
+function openPastedLink(){ if(pastedLink) window.open(pastedLink,'_blank'); }
+function sendLinkToWhatsApp(){ if(!pastedLink) return; window.open("https://wa.me/2348131281589?text="+encodeURIComponent("Hello AbTek Mall, Yuan price + Freight please:\n\n"+pastedLink),"_blank"); }
+function sendSavedLink(l){ window.open("https://wa.me/2348131281589?text="+encodeURIComponent("Hello AbTek Mall, Yuan price please:\n\n"+l),"_blank"); }
+function saveCurrentLink(){ if(!pastedLink){ showToast('Paste link first'); return; } if(!linkHist.includes(pastedLink)) linkHist.unshift(pastedLink); saveAll(); renderProducts(); showToast('Link saved 💾'); }
+function sendKeywordToWhatsApp(w){ window.open("https://wa.me/2348131281589?text="+encodeURIComponent("Hello AbTek Mall, find for me: "+w),"_blank"); }
+function setYuan(v){ document.getElementById('yuanInput').value=v; calc(); }
+function calc(){ let y=Number(document.getElementById('yuanInput').value)||0; document.getElementById('showYuan').innerText="¥"+y+" × ₦"+CNY_RATE; document.getElementById('total').innerText=fmt(y); }
+function orderProduct(i){ let p=PRODUCTS[i]; window.open("https://wa.me/2348131281589?text="+encodeURIComponent("Hello AbTek Mall, I want: "+p.name+" - "+fmt(p.cny)+" + Freight "+fmt(p.freight)),"_blank"); }
+function askAddToCart(i){ pendingProduct=PRODUCTS[i]; let p=pendingProduct; document.getElementById('cImg').src=p.img; document.getElementById('cName').innerText=p.name; document.getElementById('cDesc').innerText=p.desc; document.getElementById('cGoods').innerText=fmt(p.cny); document.getElementById('cFreight').innerText=fmt(p.freight); document.getElementById('cTotal').innerText=fmt(p.cny+p.freight); document.getElementById('cQty').value=1; document.getElementById('confirmModal').style.display='flex'; }
+function closeConfirm(){ document.getElementById('confirmModal').style.display='none'; pendingProduct=null; }
+function confirmAdd(){ if(!pendingProduct) return; let p=pendingProduct; let qty=parseInt(document.getElementById('cQty').value)||1; let variant=document.getElementById('cVariant').value; let f=cart.find(x=>x.name===p.name&&x.variant===variant); if(f) f.qty+=qty; else cart.push({name:p.name,img:p.img,cny:p.cny,freight:p.freight,qty,desc:p.desc,link:p.link,variant}); saveAll(); closeConfirm(); playDing(); renderCart(); openCart(); document.getElementById('cartNav').classList.add('bounce'); setTimeout(()=>document.getElementById('cartNav').classList.remove('bounce'),600); }
+function askAddToCartFromDetail(){ if(currentDetail!=null){ document.getElementById('cQty').value=parseInt(document.getElementById('dQty').value)||1; closeDetail(); askAddToCart(currentDetail); } }
+function showMain(){ document.getElementById('cartPage').style.display='none'; document.getElementById('adminPage').style.display='none'; document.getElementById('mainPage').style.display='block'; window.scrollTo({top:0,behavior:'smooth'}); }
+function openCart(){ dismissAbandoned(); renderCart(); document.getElementById('mainPage').style.display='none'; document.getElementById('adminPage').style.display='none'; document.getElementById('cartPage').style.display='block'; window.scrollTo({top:0,behavior:'smooth'}); }
+function renderCart(){ let count=cart.reduce((s,x)=>s+x.qty,0); document.getElementById('cartCount').innerText=count; let box=document.getElementById('cartItems'); let sum=document.getElementById('cartSummary'); if(!cart.length){ box.innerHTML='<p style="background:#fff;padding:20px;border-radius:16px;text-align:center">Cart empty</p>'; sum.innerHTML=''; return; } let gy=0,fy=0; box.innerHTML=cart.map((it,idx)=>{ let g=it.cny*it.qty,f=it.freight*it.qty,tot=(it.cny+it.freight)*it.qty; gy+=g; fy+=f; return `<div class="cart-card"><div class="cart-card-top"><img src="${it.img}"><div><b>${it.name}</b><p style="font-size:12px;color:#888">${it.variant||''} — ${it.desc}</p><div><button onclick="changeQty(${idx},-1)" style="padding:4px 10px">-</button> <b>${it.qty}</b> <button onclick="changeQty(${idx},1)" style="padding:4px 10px">+</button> <button onclick="removeItem(${idx})">❌</button></div></div></div><div class="price-line"><span>Goods ¥${it.cny} × ${it.qty}</span><span>${fmt(g)}</span></div><div class="price-line"><span>Freight ¥${it.freight} × ${it.qty}</span><span>${fmt(f)}</span></div><div class="price-line total"><span>Total</span><span>${fmt(tot)}</span></div></div>`; }).join(''); let totY=gy+fy; sum.innerHTML=`<h3>🧾 Breakdown</h3><div class="price-line"><span>Goods</span><span>${fmt(gy)}</span></div><div class="price-line"><span>Freight</span><span>${fmt(fy)}</span></div><div class="price-line total"><span>GRAND TOTAL</span><span>${fmt(totY)}</span></div>`; }
+function changeQty(idx,d){ cart[idx].qty+=d; if(cart[idx].qty<=0) cart.splice(idx,1); saveAll(); renderCart(); }
+function removeItem(idx){ cart.splice(idx,1); saveAll(); renderCart(); }
+function clearCartAll(){ cart=[]; saveAll(); renderCart(); }
+function askCheckout(){ if(!cart.length){ alert('Cart empty'); return; } let gy=0,fy=0; cart.forEach(i=>{gy+=i.cny*i.qty; fy+=i.freight*i.qty}); document.getElementById('checkoutConfirmText').innerHTML='You have <b>'+cart.reduce((s,x)=>s+x.qty,0)+' items</b> in cart.<br>Total: <b>'+fmt(gy+fy)+'</b><br><br>Do you want to Order Now on WhatsApp, or Clear Cart?'; document.getElementById('checkoutConfirmModal').style.display='flex'; }
+function closeCheckoutConfirm(){ document.getElementById('checkoutConfirmModal').style.display='none'; }
+function askClearCart(){ if(!cart.length){ alert('Cart empty'); return; } if(confirm('Are you sure you want to CLEAR your cart? All '+cart.length+' goods will be removed.')){ clearCartAll(); showToast('Cart cleared 🗑️'); } }
+function clearCartFromConfirm(){ closeCheckoutConfirm(); if(confirm('Clear cart? All goods will be removed.')){ clearCartAll(); showToast('Cart cleared 🗑️'); } }
+function confirmOrderNow(){ closeCheckoutConfirm(); checkout(); }
+function trackOrder(){ let v=document.getElementById('trackInput').value.trim(); if(!v){ showToast('Type name or order number'); return; } window.open("https://wa.me/2348131281589?text="+encodeURIComponent("Hello AbTek Mall, track my order: "+v),"_blank"); }
+function checkout(){ if(!cart.length){ alert('Cart empty'); return; } let name=document.getElementById('custName').value.trim(); let phone=document.getElementById('custPhone').value.trim(); let addr=document.getElementById('custAddr').value.trim(); let loc=document.getElementById('custLocation').value; if(!name||!phone||!addr){ alert('Fill Name, Phone, Address'); return; } orderCounter++; let orderNo='#ABT-'+orderCounter; let gy=0,fy=0; cart.forEach(i=>{gy+=i.cny*i.qty; fy+=i.freight*i.qty}); let tot=gy+fy; let paySmall=document.getElementById('paySmallCheck').checked; let msg=`Hello AbTek Mall, NEW ORDER ${orderNo}\n\nName: ${name}\nPhone: ${phone}\nAddress: ${addr}\nLocation: ${loc}\nPay Small Small: ${paySmall?'YES':'NO'}\n\n`; cart.forEach(i=>{ msg+=`${i.qty}x ${i.name} (${i.variant||'Default'}) - ${fmt((i.cny+i.freight)*i.qty)}\nLink: ${i.link}\n`; }); msg+=`\nTotal Goods: ${fmt(gy)}\nTotal Freight: ${fmt(fy)}\nGRAND TOTAL: ${fmt(tot)}\nPlease confirm + delivery fee.`; orders.unshift({no:orderNo,items:cart.map(i=>i.qty+'x '+i.name).join(', '),total:fmt(tot),location:loc,stage:0}); saveAll(); document.getElementById('confetti').style.display='block'; setTimeout(()=>{ document.getElementById('confetti').style.display='none'; window.open("https://wa.me/2348131281589?text="+encodeURIComponent(msg),"_blank"); },1200); }
+function reorderLast(){ if(!orders.length){ showToast('No last order'); return; } window.open("https://wa.me/2348131281589?text="+encodeURIComponent("Hello AbTek Mall, re-order: "+orders[0].no+" - "+orders[0].items),"_blank"); }
+function openDetail(i){ currentDetail=i; let p=PRODUCTS[i]; if(!recent.includes(p.name)){ recent.unshift(p.name); recent=recent.slice(0,6); saveAll(); } document.getElementById('dImg').src=p.img; document.getElementById('dName').innerText=p.name; document.getElementById('dYuan').innerText='¥'+p.cny+' Yuan'; document.getElementById('dPrice').innerText=fmt(p.cny); document.getElementById('dFreight').innerText='Freight: '+fmt(p.freight); document.getElementById('dStock').innerText=p.stock===0?'🔴 Out of Stock':p.stock<=3?'🟠 Only '+p.stock+' left':'🟢 In Stock'; document.getElementById('dDesc').innerText=p.desc; document.getElementById('dSpecs').innerHTML=p.specs.map(s=>`<li>${s}</li>`).join(''); let sim=PRODUCTS.filter(x=>x.cat===p.cat&&x.name!==p.name).slice(0,3); document.getElementById('dSimilar').innerHTML=sim.map(s=>{ let si=PRODUCTS.indexOf(s); return `<div style="display:flex;gap:10px;margin:8px 0;cursor:pointer" onclick="closeDetail();openDetail(${si})"><img src="${s.img}" style="width:60px;height:60px;object-fit:cover;border-radius:10px"><div><b style="font-size:13px">${s.name}</b><br><span style="color:#EA580C;font-weight:bold">${fmt(s.cny)}</span></div></div>`; }).join('')||'No similar'; document.getElementById('detailModal').style.display='flex'; }
+function closeDetail(){ document.getElementById('detailModal').style.display='none'; }
+function orderFromDetail(){ if(currentDetail!=null) orderProduct(currentDetail); }
+document.getElementById('picInput').addEventListener('change',function(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){ let img=document.getElementById('previewImg'); img.src=r.result; img.style.display='block'; document.getElementById('picActions').style.display='block'; }; r.readAsDataURL(f); });
+function changePic(e){ if(e) e.preventDefault(); let inp=document.getElementById('picInput'); inp.value=''; inp.click(); }
+function searchOn1688(){ window.open("https://www.1688.com/","_blank"); }
+function sendPicToWhatsApp(){ window.open("https://wa.me/2348131281589?text="+encodeURIComponent("Hello AbTek Mall, I want to find this product."),"_blank"); }
+function filterCat(cat,el){ currentCat=cat; showingWishlist=false; renderCats(); renderProducts(); }
+function refreshProducts(){ document.getElementById('products').innerHTML='<div class="skel"></div><div class="skel"></div>'; setTimeout(()=>{ renderProducts(); showToast('Refreshed ✅'); },600); }
+window.addEventListener('online',()=>document.getElementById('offlineBar').style.display='none');
+window.addEventListener('offline',()=>document.getElementById('offlineBar').style.display='block');
+window.addEventListener('scroll',()=>{ document.getElementById('topBtn').style.display=window.scrollY>500?'block':'none'; });
+setTimeout(()=>{ document.getElementById('splash').style.display='none'; checkAbandoned(); },1800);
+applySettings(); renderCats(); renderProducts(); renderCart(); calc();
+</script>
+</body>
+</html>
