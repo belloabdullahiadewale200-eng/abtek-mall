@@ -15,7 +15,6 @@ body{background:#FFF7ED;padding-bottom:100px}
 body.dark{background:#111}
 body.dark .box,body.dark .card,body.dark .pic-search,body.dark .step,body.dark .cat,body.dark .contact,body.dark .track{background:#1E1E1E;color:#fff}
 body.dark .section h2{color:#fff}
-body.big-text{font-size:18px}
 header{background:var(--main);color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:100}
 header img{width:55px;height:55px;border-radius:12px;background:#fff;padding:3px;cursor:pointer}
 .header-row{display:flex;justify-content:space-between;align-items:center}
@@ -124,7 +123,7 @@ select.filter{padding:10px;border:2px solid var(--main);border-radius:12px;font-
 <div id="abandonedBanner" class="abandoned"><h3>🛒 You Left Goods In Your Cart!</h3><p id="abandonedText" style="font-size:13px;margin:6px 0"></p><button onclick="openCart()" style="background:#EA580C;color:#fff">View My Cart →</button><button onclick="dismissAbandoned()" style="background:#eee;color:#111">Not Now</button></div>
 <div id="mainPage">
 <header>
-<div class="header-row"><button id="darkBtn" onclick="toggleDark()">🌙 Dark</button><span></span><div style="display:flex;gap:6px"><button onclick="toggleBigText()" id="bigBtn">A+ Big</button><button onclick="showWishlist()">❤️ <span id="wishCount">0</span></button></div></div>
+<div class="header-row"><button id="darkBtn" onclick="toggleDark()">🌙 Dark</button><span></span><div style="display:flex;gap:6px"><button onclick="showWishlist()">❤️ <span id="wishCount">0</span></button></div></div>
 <img src="logo.png" onclick="logoTap()"><h1>AbTek Mall</h1><p>Shop Smart, Live Better</p>
 <div style="display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap">
 <button onclick="changeColor()" style="background:rgba(255,255,255,.22);color:#fff;border:none;padding:6px 12px;border-radius:20px;font-weight:bold">🎨 Colour</button>
@@ -192,9 +191,8 @@ function fmt(n){ return '₦'+(n*CNY_RATE).toLocaleString(); }
 function saveAll(){ localStorage.setItem('abtek_cart',JSON.stringify(cart)); localStorage.setItem('abtek_wish',JSON.stringify(wishlist)); localStorage.setItem('abtek_compare',JSON.stringify(compareList)); localStorage.setItem('abtek_recent',JSON.stringify(recent)); localStorage.setItem('abtek_links',JSON.stringify(linkHist)); localStorage.setItem('abtek_orders',JSON.stringify(orders)); localStorage.setItem('abtek_order_no',orderCounter); localStorage.setItem('abtek_custom',JSON.stringify(customProducts)); localStorage.setItem('abtek_rate',CNY_RATE); }
 function showToast(m){ let t=document.getElementById('toast'); t.innerText=m; t.style.display='block'; setTimeout(()=>t.style.display='none',2200); }
 function playDing(){ try{ let a=new AudioContext(); let o=a.createOscillator(); o.connect(a.destination); o.frequency.value=880; o.start(); setTimeout(()=>o.stop(),150);}catch(e){} }
-function applySettings(){ document.body.classList.toggle('dark',localStorage.getItem('abtek_dark')==='1'); document.body.classList.toggle('big-text',localStorage.getItem('abtek_big')==='1'); document.getElementById('darkBtn').innerText=localStorage.getItem('abtek_dark')==='1'?'☀️ Light':'🌙 Dark'; document.getElementById('ratePill').innerText='1¥ = ₦'+CNY_RATE; document.getElementById('adminRate').innerText='1¥ = ₦'+CNY_RATE; }
+function applySettings(){ document.body.classList.remove('big-text'); localStorage.removeItem('abtek_big'); document.body.classList.toggle('dark',localStorage.getItem('abtek_dark')==='1'); document.getElementById('darkBtn').innerText=localStorage.getItem('abtek_dark')==='1'?'☀️ Light':'🌙 Dark'; document.getElementById('ratePill').innerText='1¥ = ₦'+CNY_RATE; document.getElementById('adminRate').innerText='1¥ = ₦'+CNY_RATE; }
 function toggleDark(){ localStorage.setItem('abtek_dark',localStorage.getItem('abtek_dark')==='1'?'0':'1'); applySettings(); }
-function toggleBigText(){ localStorage.setItem('abtek_big',localStorage.getItem('abtek_big')==='1'?'0':'1'); applySettings(); }
 function toggleFaq(id){ let e=document.getElementById(id); e.style.display=e.style.display==='block'?'none':'block'; }
 function setActiveNav(el){ document.querySelectorAll('.bottom-nav a').forEach(a=>a.classList.remove('active')); if(el) el.classList.add('active'); }
 function changeColor(){ let c=prompt('Enter colour e.g. #EA580C','#EA580C'); if(c){ document.documentElement.style.setProperty('--main',c.trim()); localStorage.setItem('abtek_color',c.trim()); } }
@@ -268,8 +266,27 @@ function orderCombo(){ window.open("https://wa.me/2348131281589?text="+encodeURI
 function paySmall(){ window.open("https://wa.me/2348131281589?text="+encodeURIComponent("Hello AbTek Mall, I want Pay Small Small"),"_blank"); }
 function download1688(){ window.open("https://play.google.com/store/search?q=1688&c=apps","_blank"); }
 function cropPhoto(){ let img=document.getElementById('previewImg'); if(!img.src) return; let c=document.createElement('canvas'); let w=img.naturalWidth||500,h=img.naturalHeight||500,s=Math.min(w,h)*0.8; c.width=s; c.height=s; let ctx=c.getContext('2d'); ctx.drawImage(img,(w-s)/2,(h-s)/2,s,s,0,0,s,s); img.src=c.toDataURL(); showToast('Cropped ✂️'); }
-function handleSearch(){ let val=document.getElementById('search').value.trim(); let box=document.getElementById('linkResult'); let x=document.getElementById('clearX'); x.style.display=val?'block':'none'; showingWishlist=false; if(!val){ box.style.display='none'; pastedLink=''; currentSearch=''; renderProducts(); return; } if(val.includes('http')||val.includes('1688')||val.includes('taobao')||val.includes('pinduoduo')){ pastedLink=val.startsWith('http')?val:'https://'+val; if(!linkHist.includes(pastedLink)){ linkHist.unshift(pastedLink); linkHist=linkHist.slice(0,5); saveAll(); } box.innerHTML=`<b>✅ Link Detected</b><p style="word-break:break-all">${val}</p><button onclick="openPastedLink()" style="background:#EA580C;color:#fff">🔗 Open Link</button><button onclick="sendLinkToWhatsApp()" style="background:#25D366;color:#fff">💬 Send to AbTek</button>`; box.style.display='block'; currentSearch=''; renderProducts(); return; } currentSearch=val.toLowerCase(); renderProducts(); let kw=encodeURIComponent(val); box.innerHTML=`<b>🔍 "${val}"</b><button onclick="window.open('https://s.1688.com/selloffer/offer_search.htm?keywords=${kw}','_blank')" style="background:#FF6A00;color:#fff">🔍 Search on 1688</button><button onclick="sendKeywordToWhatsApp('${val.replace(/'/g,"")}')" style="background:#25D366;color:#fff">💬 Ask AbTek</button>`; box.style.display='block'; }
-function doSearch(){ let v=document.getElementById('search').value.trim(); if(!v) return; handleSearch(); if(!v.includes('http')) window.open('https://s.1688.com/selloffer/offer_search.htm?keywords='+encodeURIComponent(v),'_blank'); }
+function normalizeLink(value){
+  let val=value.trim();
+  if(!/^https?:\/\//i.test(val)){
+    val='https://'+val;
+  }
+  try{
+    let url=new URL(val);
+    if(!['http:','https:'].includes(url.protocol)) return null;
+    return url.href;
+  }catch(e){
+    return null;
+  }
+}
+function isLikelyLink(value){
+  let val=value.trim();
+  if(/^https?:\/\//i.test(val)) return true;
+  if(/^www\./i.test(val)) return true;
+  return /^(?:localhost|(?:[^\s./]+\.)+[^\s./]{2,})(?::\d+)?(?:[/?#][^\s]*)?$/iu.test(val);
+}
+function handleSearch(){ let val=document.getElementById('search').value.trim(); let box=document.getElementById('linkResult'); let x=document.getElementById('clearX'); x.style.display=val?'block':'none'; showingWishlist=false; if(!val){ box.style.display='none'; pastedLink=''; currentSearch=''; renderProducts(); return; } if(isLikelyLink(val)){ pastedLink=normalizeLink(val); if(!pastedLink){ box.style.display='none'; return; } if(!linkHist.includes(pastedLink)){ linkHist.unshift(pastedLink); linkHist=linkHist.slice(0,5); saveAll(); } box.innerHTML=`<b>✅ Link Detected</b><p style="word-break:break-all">${pastedLink}</p><button onclick="openPastedLink()" style="background:#EA580C;color:#fff">🔗 Open Link</button><button onclick="sendLinkToWhatsApp()" style="background:#25D366;color:#fff">💬 Send to AbTek</button>`; box.style.display='block'; currentSearch=''; renderProducts(); return; } currentSearch=val.toLowerCase(); renderProducts(); let kw=encodeURIComponent(val); box.innerHTML=`<b>🔍 "${val}"</b><button onclick="window.open('https://s.1688.com/selloffer/offer_search.htm?keywords=${kw}','_blank')" style="background:#FF6A00;color:#fff">🔍 Search on 1688</button><button onclick="sendKeywordToWhatsApp('${val.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')" style="background:#25D366;color:#fff">💬 Ask AbTek</button>`; box.style.display='block'; }
+function doSearch(){ let v=document.getElementById('search').value.trim(); if(!v) return; handleSearch(); if(isLikelyLink(v)){ let link=normalizeLink(v); if(link) window.open(link,'_blank'); } else window.open('https://s.1688.com/selloffer/offer_search.htm?keywords='+encodeURIComponent(v),'_blank'); }
 function quickSearch(w){ document.getElementById('search').value=w; doSearch(); }
 function clearSearch(){ document.getElementById('search').value=''; document.getElementById('clearX').style.display='none'; document.getElementById('linkResult').style.display='none'; pastedLink=''; currentSearch=''; renderProducts(); }
 function openPastedLink(){ if(pastedLink) window.open(pastedLink,'_blank'); }
